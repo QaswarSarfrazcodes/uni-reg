@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}UniReg{% endblock %} · UniReg</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">UniReg</a>
+  <nav>
+    {% if session.get('role') == 'student' %}
+      <a id="nav-dashboard" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a id="nav-register" href="{{ url_for('register') }}">Register courses</a>
+      <a id="nav-fee" href="{{ url_for('fee_page') }}">Fee challan</a>
+      <a id="nav-results" href="{{ url_for('results') }}">Results</a>
+      <a id="nav-logout" href="{{ url_for('logout') }}">Logout</a>
+    {% elif session.get('role') == 'admin' %}
+      <a id="nav-admin" href="{{ url_for('admin') }}">Admin</a>
+      <a id="nav-logout" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Student login</a>
+      <a href="{{ url_for('admin_login') }}">Admin</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div id="flash">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">UniReg · Software Testing Project · NUML Islamabad</footer>
+</body>
+</html>

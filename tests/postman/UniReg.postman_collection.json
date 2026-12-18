@@ -1,0 +1,4011 @@
+{
+  "info": {
+    "name": "UniReg API tests",
+    "description": "Black box API tests for UniReg (Postman). Before every run: python seed.py, then start the app with UNIREG_LOCK_SECONDS=2 so the lockout test does not wait 15 minutes. Run the whole collection in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Security and login rules",
+      "item": [
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-SEC-01 register without login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-SEC-01: status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-SEC-01 fee without login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fee"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-SEC-01: status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-SEC-02 open /register without login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-SEC-02: status 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"TC-SEC-02: redirects to /login\", () => pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/login\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "TC-SEC-02 open /results without login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-SEC-02: status 302\", () => pm.response.to.have.status(302));",
+                  "pm.test(\"TC-SEC-02: redirects to /login\", () => pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/login\"));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          }
+        },
+        {
+          "name": "TC-AUTH-02 wrong ID format",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23BSE001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-02: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-AUTH-02: message\", () => pm.expect(pm.response.json().error).to.eql(\"Invalid Student ID format\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-03 lowercase ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"fa23-bse-001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-03: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-AUTH-03: message\", () => pm.expect(pm.response.json().error).to.eql(\"Invalid Student ID format\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-03 empty ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-03: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-AUTH-03: message\", () => pm.expect(pm.response.json().error).to.eql(\"Invalid Student ID format\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-04 password 7 characters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-04: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-AUTH-04: message\", () => pm.expect(pm.response.json().error).to.include(\"Password must be 8-16 characters\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-07 password 17 characters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass1234Pass12345\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-07: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-AUTH-07: message\", () => pm.expect(pm.response.json().error).to.include(\"Password must be 8-16 characters\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-12 SQL injection in ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"' OR '1'='1\", \"password\": \"' OR '1'='1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-12: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-AUTH-12: no stack trace\", () => pm.expect(pm.response.text()).to.not.include(\"Traceback\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-12 SQL injection in password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-002\", \"password\": \"X' OR '1'='1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-12: status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-01 valid login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-01: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-AUTH-01: message = Welcome, Ali\", () => pm.expect(pm.response.json().message).to.eql(\"Welcome, Ali\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Course registration",
+      "item": [
+        {
+          "name": "TC-REG-01 11 credit hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"LAB-101\", \"MTH-101\", \"ENG-101\", \"PHY-101\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-01: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-01: message\", () => pm.expect(pm.response.json().error).to.eql(\"Minimum 12 credit hours\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-04 22 credit hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"DSA\", \"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-04: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-04: message\", () => pm.expect(pm.response.json().error).to.eql(\"Maximum 21 credit hours\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-09 same course twice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"MTH-101\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-09: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-09: message\", () => pm.expect(pm.response.json().error).to.eql(\"Course MTH-101 selected twice\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-10 time clash",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"SE-201\", \"SE-220\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-10 TC-NFR-03: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-10 TC-NFR-03: message\", () => pm.expect(pm.response.json().error).to.eql(\"Time clash between SE-201 and SE-220\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-11 full course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"SE-301\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-11: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-11: message\", () => pm.expect(pm.response.json().error).to.eql(\"No seats available in SE-301\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-02 12 credit hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-02: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-REG-02: total_ch = 12\", () => pm.expect(pm.response.json().total_ch).to.eql(12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-03 21 credit hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\", \"SE-210\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-03: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-REG-03: total_ch = 21\", () => pm.expect(pm.response.json().total_ch).to.eql(21));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-14 resubmit 18 credit hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-14: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-REG-14: total_ch = 18\", () => pm.expect(pm.response.json().total_ch).to.eql(18));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-01 fee with no discount",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fee"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-01: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-REG-14: credit_hours = 18\", () => pm.expect(pm.response.json().credit_hours).to.eql(18));",
+                  "pm.test(\"TC-FEE-01: tuition = 108000\", () => pm.expect(pm.response.json().tuition).to.eql(108000));",
+                  "pm.test(\"TC-FEE-01: total = 113000\", () => pm.expect(pm.response.json().total).to.eql(113000));",
+                  "pm.test(\"TC-FEE-12: late_fine = 0\", () => pm.expect(pm.response.json().late_fine).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-10 results and GPA",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "results"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-10: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-10: gpa = 2.75\", () => pm.expect(pm.response.json().gpa).to.eql(2.75));",
+                  "pm.test(\"TC-GPA-10: cgpa = 3.2\", () => pm.expect(pm.response.json().cgpa).to.eql(3.2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-12 last seat of HCI-201 (50/50)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"HCI-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-12: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-005",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-005\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-005: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-12 HCI-201 now full",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"HCI-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-12: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-12: message\", () => pm.expect(pm.response.json().error).to.eql(\"No seats available in HCI-201\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register 18 CH (FA23-BSE-005)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-08 sibling only 15%",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fee"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-08: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-FEE-08: discount_percent = 15\", () => pm.expect(pm.response.json().discount_percent).to.eql(15));",
+                  "pm.test(\"TC-FEE-08: total = 96800\", () => pm.expect(pm.response.json().total).to.eql(96800));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-002",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-002\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-002: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-07 failed prerequisite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"OOP\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-07: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-07: message\", () => pm.expect(pm.response.json().error).to.eql(\"Prerequisite PF not passed for OOP\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-003",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-003\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-003: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-08 missing prerequisite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"OOP\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-08: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-08: message\", () => pm.expect(pm.response.json().error).to.include(\"Prerequisite PF not passed\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-06 probation 16 credit hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SEM-100\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-06: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-06: message\", () => pm.expect(pm.response.json().error).to.eql(\"Probation limit is 15\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-05 probation 15 credit hours",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-05: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-REG-05: total_ch = 15\", () => pm.expect(pm.response.json().total_ch).to.eql(15));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-07 need-based only 25%",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fee"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-07: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-FEE-07: discount_percent = 25\", () => pm.expect(pm.response.json().discount_percent).to.eql(25));",
+                  "pm.test(\"TC-FEE-07: total = 72500\", () => pm.expect(pm.response.json().total).to.eql(72500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-004",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-004\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-004: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register 18 CH (FA23-BSE-004)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-02 merit + need + sibling capped at 60%",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fee"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-02: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-FEE-02: discount_percent = 60\", () => pm.expect(pm.response.json().discount_percent).to.eql(60));",
+                  "pm.test(\"TC-FEE-02: total = 48200\", () => pm.expect(pm.response.json().total).to.eql(48200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA25-BSE-007",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA25-BSE-007\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA25-BSE-007: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-WB-08 new student results (no crash)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "results"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-WB-08: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-WB-08: empty results list\", () => pm.expect(pm.response.json().results).to.eql([]));",
+                  "pm.test(\"TC-WB-08: gpa = 0.0\", () => pm.expect(pm.response.json().gpa).to.eql(0.0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Admin and registration window",
+      "item": [
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "admin_id",
+                  "value": "admin",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin1234",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: admin login: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: admin login: page says Welcome, Admin\", () => pm.expect(pm.response.text()).to.include(\"Welcome, Admin\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-ADM-01 admin adds course AI-301",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "add_course",
+                  "type": "text"
+                },
+                {
+                  "key": "code",
+                  "value": "AI-301",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Artificial Intelligence",
+                  "type": "text"
+                },
+                {
+                  "key": "credit_hours",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "prerequisite",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "slot",
+                  "value": "Fri-12",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-ADM-01: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-ADM-01: page says Course AI-301 added\", () => pm.expect(pm.response.text()).to.include(\"Course AI-301 added\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-ADM-03 admin enters marks 85",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "enter_marks",
+                  "type": "text"
+                },
+                {
+                  "key": "student_id",
+                  "value": "FA25-BSE-007",
+                  "type": "text"
+                },
+                {
+                  "key": "course_code",
+                  "value": "PF",
+                  "type": "text"
+                },
+                {
+                  "key": "marks",
+                  "value": "85",
+                  "type": "text"
+                },
+                {
+                  "key": "semester",
+                  "value": "Fall 2026",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-ADM-03: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-ADM-03: page says Marks saved: FA25-BSE-007 PF = 85 (A)\", () => pm.expect(pm.response.text()).to.include(\"Marks saved: FA25-BSE-007 PF = 85 (A)\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-ADM-03 admin enters invalid marks 101",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "enter_marks",
+                  "type": "text"
+                },
+                {
+                  "key": "student_id",
+                  "value": "FA25-BSE-007",
+                  "type": "text"
+                },
+                {
+                  "key": "course_code",
+                  "value": "PF",
+                  "type": "text"
+                },
+                {
+                  "key": "marks",
+                  "value": "101",
+                  "type": "text"
+                },
+                {
+                  "key": "semester",
+                  "value": "Fall 2026",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-ADM-03 TC-GPA-09: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-ADM-03 TC-GPA-09: page says Marks must be between 0 and 100\", () => pm.expect(pm.response.text()).to.include(\"Marks must be between 0 and 100\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin sets window (start +1, end +10 days)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "set_window",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_start",
+                  "value": "{{reg_start}}",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_end",
+                  "value": "{{reg_end}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = (n) => { const t = new Date(); t.setDate(t.getDate() + n);",
+                  "  return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };",
+                  "pm.collectionVariables.set('reg_start', day(1));",
+                  "pm.collectionVariables.set('reg_end', day(10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-ADM-02: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-ADM-02: page says Registration window set to\", () => pm.expect(pm.response.text()).to.include(\"Registration window set to\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-001",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-001: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-REG-13 register before window opens",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-REG-13: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-REG-13: message\", () => pm.expect(pm.response.json().error).to.eql(\"Registration is not open yet\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "admin_id",
+                  "value": "admin",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin1234",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: admin login: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: admin login: page says Welcome, Admin\", () => pm.expect(pm.response.text()).to.include(\"Welcome, Admin\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin sets window (start -14, end -1 days)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "set_window",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_start",
+                  "value": "{{reg_start}}",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_end",
+                  "value": "{{reg_end}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = (n) => { const t = new Date(); t.setDate(t.getDate() + n);",
+                  "  return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };",
+                  "pm.collectionVariables.set('reg_start', day(-14));",
+                  "pm.collectionVariables.set('reg_end', day(-1));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: window closed yesterday: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: window closed yesterday: page says Registration window set to\", () => pm.expect(pm.response.text()).to.include(\"Registration window set to\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-001",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-001: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-09 register on late day 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-09: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-FEE-09: late fine message\", () => pm.expect(pm.response.json().message).to.include(\"Late fine Rs 2,000\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-09 challan with late fine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fee"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-09: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-FEE-09: late_fine = 2000\", () => pm.expect(pm.response.json().late_fine).to.eql(2000));",
+                  "pm.test(\"TC-FEE-09: total = 115000\", () => pm.expect(pm.response.json().total).to.eql(115000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "admin_id",
+                  "value": "admin",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin1234",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: admin login: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: admin login: page says Welcome, Admin\", () => pm.expect(pm.response.text()).to.include(\"Welcome, Admin\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin sets window (start -21, end -7 days)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "set_window",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_start",
+                  "value": "{{reg_start}}",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_end",
+                  "value": "{{reg_end}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = (n) => { const t = new Date(); t.setDate(t.getDate() + n);",
+                  "  return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };",
+                  "pm.collectionVariables.set('reg_start', day(-21));",
+                  "pm.collectionVariables.set('reg_end', day(-7));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: window closed 7 days ago: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: window closed 7 days ago: page says Registration window set to\", () => pm.expect(pm.response.text()).to.include(\"Registration window set to\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-001",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-001: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-10 register on late day 7",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-10: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-10 challan with late fine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fee"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-10: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-FEE-10: total = 115000\", () => pm.expect(pm.response.json().total).to.eql(115000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "admin_id",
+                  "value": "admin",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin1234",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: admin login: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: admin login: page says Welcome, Admin\", () => pm.expect(pm.response.text()).to.include(\"Welcome, Admin\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin sets window (start -22, end -8 days)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "set_window",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_start",
+                  "value": "{{reg_start}}",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_end",
+                  "value": "{{reg_end}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = (n) => { const t = new Date(); t.setDate(t.getDate() + n);",
+                  "  return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };",
+                  "pm.collectionVariables.set('reg_start', day(-22));",
+                  "pm.collectionVariables.set('reg_end', day(-8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: window closed 8 days ago: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: window closed 8 days ago: page says Registration window set to\", () => pm.expect(pm.response.text()).to.include(\"Registration window set to\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-001",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-001: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-FEE-11 register on late day 8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"ISL-101\", \"DB-201\", \"SE-201\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-FEE-11: status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"TC-FEE-11: message\", () => pm.expect(pm.response.json().error).to.eql(\"Registration closed\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "admin_id",
+                  "value": "admin",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Admin1234",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: admin login: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: admin login: page says Welcome, Admin\", () => pm.expect(pm.response.text()).to.include(\"Welcome, Admin\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin sets window (start -7, end +7 days)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "action",
+                  "value": "set_window",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_start",
+                  "value": "{{reg_start}}",
+                  "type": "text"
+                },
+                {
+                  "key": "reg_end",
+                  "value": "{{reg_end}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const day = (n) => { const t = new Date(); t.setDate(t.getDate() + n);",
+                  "  return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };",
+                  "pm.collectionVariables.set('reg_start', day(-7));",
+                  "pm.collectionVariables.set('reg_end', day(7));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: window open again: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"setup: window open again: page says Registration window set to\", () => pm.expect(pm.response.text()).to.include(\"Registration window set to\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA23-BSE-001",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-001\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA23-BSE-001: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-ADM-01 student registers new course AI-301",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courses\": [\"MTH-101\", \"ENG-101\", \"PHY-101\", \"AI-301\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-ADM-01: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-ADM-01: total_ch = 12\", () => pm.expect(pm.response.json().total_ch).to.eql(12));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login FA25-BSE-007",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA25-BSE-007\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: login FA25-BSE-007: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-ADM-03 student sees grade A",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "results"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-ADM-03: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-ADM-03: grade A\", () => pm.expect(pm.response.json().results[0].grade).to.eql(\"A\"));",
+                  "pm.test(\"TC-ADM-03: gpa = 4.0\", () => pm.expect(pm.response.json().gpa).to.eql(4.0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Marks to grade (BVA)",
+      "item": [
+        {
+          "name": "TC-GPA-01 marks 49",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 49}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-01: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-01: grade = F\", () => pm.expect(pm.response.json().grade).to.eql(\"F\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-02 marks 50",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 50}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-02: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-02: grade = D\", () => pm.expect(pm.response.json().grade).to.eql(\"D\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-03 marks 64",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 64}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-03: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-03: grade = D\", () => pm.expect(pm.response.json().grade).to.eql(\"D\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-04 marks 65",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 65}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-04: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-04: grade = C\", () => pm.expect(pm.response.json().grade).to.eql(\"C\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-05 marks 84",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 84}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-05: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-05: grade = B+\", () => pm.expect(pm.response.json().grade).to.eql(\"B+\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-06 marks 85",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 85}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-06: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-06: grade = A\", () => pm.expect(pm.response.json().grade).to.eql(\"A\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-07 marks 100",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 100}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-07: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-07: grade = A\", () => pm.expect(pm.response.json().grade).to.eql(\"A\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-08 marks 0",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-08: status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"TC-GPA-08: grade = F\", () => pm.expect(pm.response.json().grade).to.eql(\"F\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-09 invalid marks -1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": -1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-09: status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-09 invalid marks 101",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": 101}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-09: status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-GPA-09 invalid marks abc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/grade",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grade"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marks\": \"abc\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-GPA-09: status 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Account lockout (state transition)",
+      "item": [
+        {
+          "name": "TC-AUTH-08 wrong password 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Wrong123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-08: status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"TC-AUTH-08: message\", () => pm.expect(pm.response.json().error).to.include(\"2 attempt(s) left\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-08 wrong password 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Wrong123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-08: status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"TC-AUTH-08: message\", () => pm.expect(pm.response.json().error).to.include(\"1 attempt(s) left\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-08 wrong password 3 locks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Wrong123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-08: status 423\", () => pm.response.to.have.status(423));",
+                  "pm.test(\"TC-AUTH-08: message\", () => pm.expect(pm.response.json().error).to.include(\"Account locked\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-09 correct password while locked",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-09: status 423\", () => pm.response.to.have.status(423));",
+                  "pm.test(\"TC-AUTH-09: message\", () => pm.expect(pm.response.json().error).to.include(\"Account locked\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-10 correct password after lock time",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Lock time is 2 seconds in test mode (UNIREG_LOCK_SECONDS=2); 15 minutes in the real app",
+                  "setTimeout(() => {}, 2500);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-10: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"setup: logout: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-11 wrong password 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Wrong123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-11: status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-11 wrong password 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Wrong123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-11: status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-11 correct password resets counter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Pass1234\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-11: status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-11 wrong password after reset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Wrong123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-11: status 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-AUTH-11 second wrong password does not lock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"student_id\": \"FA23-BSE-006\", \"password\": \"Wrong123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"TC-AUTH-11: status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"TC-AUTH-11: message\", () => pm.expect(pm.response.json().error).to.include(\"1 attempt(s) left\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "reg_start",
+      "value": ""
+    },
+    {
+      "key": "reg_end",
+      "value": ""
+    }
+  ]
+}

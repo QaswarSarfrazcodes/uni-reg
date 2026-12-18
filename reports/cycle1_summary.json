@@ -1,0 +1,22 @@
+{
+  "cycle": "cycle1",
+  "unit": {
+    "suite": "unit (pytest)",
+    "tests": 105,
+    "passed": 92,
+    "failed": 13,
+    "exit_code": 1
+  },
+  "postman": {
+    "suite": "API (Postman/Newman)",
+    "requests": 96,
+    "assertions": 167,
+    "passed": 144,
+    "failed": 23,
+    "exit_code": 1
+  },
+  "coverage": {
+    "statement_percent": 96.6,
+    "branch_percent": 90.3
+  }
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Register courses{% endblock %}
+{% block content %}
+<h1>Register courses</h1>
+<p class="hint">Window: {{ start }} to {{ end }} · status <b id="window-state">{{ window_state }}</b>.
+Choose 12–21 credit hours (15 if on probation).</p>
+<form method="post" id="register-form">
+  <table>
+    <tr><th></th><th>Code</th><th>Title</th><th>CH</th><th>Prerequisite</th><th>Slot</th><th>Seats</th></tr>
+    {% for c in courses %}
+    <tr>
+      <td><input type="checkbox" name="courses" value="{{ c['code'] }}" id="course-{{ c['code'] }}" {% if c['code'] in selected %}checked{% endif %}></td>
+      <td><label for="course-{{ c['code'] }}">{{ c['code'] }}</label></td>
+      <td>{{ c['title'] }}</td><td>{{ c['credit_hours'] }}</td>
+      <td>{{ c['prerequisite'] or '—' }}</td><td>{{ c['slot'] }}</td>
+      <td>{{ c['seats_taken'] }}/{{ c['capacity'] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <button id="register-btn" type="submit">Submit registration</button>
+</form>
+{% endblock %}

@@ -1,0 +1,1567 @@
+{
+  "TC-ADM-01": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-01 admin adds course AI-301 :: TC-ADM-01: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-01 admin adds course AI-301 :: TC-ADM-01: page says Course AI-301 added"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-01 student registers new course AI-301 :: TC-ADM-01: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-01 student registers new course AI-301 :: TC-ADM-01: total_ch = 12"
+      }
+    ]
+  },
+  "TC-ADM-02": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: Admin sets window (start +1, end +10 days) :: TC-ADM-02: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: Admin sets window (start +1, end +10 days) :: TC-ADM-02: page says Registration window set to"
+      }
+    ]
+  },
+  "TC-ADM-03": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-03 admin enters marks 85 :: TC-ADM-03: status 200"
+      },
+      {
+        "detail": "expected '<!doctype html>\\n<html lang=\"en\">\\n<h\u2026' to include 'Marks saved: FA25-BSE-007 PF = 85 (A)'",
+        "status": "Fail",
+        "test": "Postman: TC-ADM-03 admin enters marks 85 :: TC-ADM-03: page says Marks saved: FA25-BSE-007 PF = 85 (A)"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-03 admin enters invalid marks 101 :: TC-ADM-03 TC-GPA-09: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-03 admin enters invalid marks 101 :: TC-ADM-03 TC-GPA-09: page says Marks must be between 0 and 100"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-03 student sees grade A :: TC-ADM-03: status 200"
+      },
+      {
+        "detail": "expected 'B+' to deeply equal 'A'",
+        "status": "Fail",
+        "test": "Postman: TC-ADM-03 student sees grade A :: TC-ADM-03: grade A"
+      },
+      {
+        "detail": "expected 3.5 to deeply equal 4",
+        "status": "Fail",
+        "test": "Postman: TC-ADM-03 student sees grade A :: TC-ADM-03: gpa = 4.0"
+      }
+    ]
+  },
+  "TC-AUTH-01": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_valid_student_id_accepted"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-01 valid login :: TC-AUTH-01: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-01 valid login :: TC-AUTH-01: message = Welcome, Ali"
+      }
+    ]
+  },
+  "TC-AUTH-02": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_wrong_id_format_rejected[FA23BSE001]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_wrong_id_format_rejected[FA23-BSE001]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_wrong_id_format_rejected[F23-BSE-001]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_wrong_id_format_rejected[FA23-BS-001]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_wrong_id_format_rejected[FA23-BSE-0011]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_wrong_id_format_rejected[FA2X-BSE-001]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-02 wrong ID format :: TC-AUTH-02: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-02 wrong ID format :: TC-AUTH-02: message"
+      }
+    ]
+  },
+  "TC-AUTH-03": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_lowercase_empty_or_odd_id_rejected[fa23-bse-001]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_lowercase_empty_or_odd_id_rejected[]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_lowercase_empty_or_odd_id_rejected[   ]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_lowercase_empty_or_odd_id_rejected[None]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_lowercase_empty_or_odd_id_rejected[' OR '1'='1]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-03 lowercase ID :: TC-AUTH-03: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-03 lowercase ID :: TC-AUTH-03: message"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-03 empty ID :: TC-AUTH-03: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-03 empty ID :: TC-AUTH-03: message"
+      }
+    ]
+  },
+  "TC-AUTH-04": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_password_7_chars_rejected"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_password_missing_uppercase_or_digit_rejected[password1]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_password_missing_uppercase_or_digit_rejected[PASSWORDX]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_password_missing_uppercase_or_digit_rejected[]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_password_missing_uppercase_or_digit_rejected[None]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-04 password 7 characters :: TC-AUTH-04: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-04 password 7 characters :: TC-AUTH-04: message"
+      }
+    ]
+  },
+  "TC-AUTH-05": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_password_8_chars_accepted"
+      }
+    ]
+  },
+  "TC-AUTH-06": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_password_16_chars_accepted"
+      }
+    ]
+  },
+  "TC-AUTH-07": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "assert True is False",
+        "status": "Fail",
+        "test": "tests/unit/test_auth.py::test_password_17_chars_rejected"
+      },
+      {
+        "detail": "expected response to have status code 400 but got 401",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-07 password 17 characters :: TC-AUTH-07: status 400"
+      },
+      {
+        "detail": "expected 'Invalid Student ID or password (2 att\u2026' to include 'Password must be 8-16 characters'",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-07 password 17 characters :: TC-AUTH-07: message"
+      }
+    ]
+  },
+  "TC-AUTH-08": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_third_failure_locks_account"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_first_and_second_failures_do_not_lock"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-08 wrong password 1 :: TC-AUTH-08: status 401"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-08 wrong password 1 :: TC-AUTH-08: message"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-08 wrong password 2 :: TC-AUTH-08: status 401"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-08 wrong password 2 :: TC-AUTH-08: message"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-08 wrong password 3 locks :: TC-AUTH-08: status 423"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-08 wrong password 3 locks :: TC-AUTH-08: message"
+      }
+    ]
+  },
+  "TC-AUTH-09": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_correct_password_while_locked_stays_locked"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-09 correct password while locked :: TC-AUTH-09: status 423"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-09 correct password while locked :: TC-AUTH-09: message"
+      }
+    ]
+  },
+  "TC-AUTH-10": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "AssertionError: assert ('LOCKED', 3, 1900) == ('OK', 0, None) |  | At index 0 diff: 'LOCKED' != 'OK'",
+        "status": "Fail",
+        "test": "tests/unit/test_auth.py::test_correct_password_after_lock_expires_logs_in"
+      },
+      {
+        "detail": "AssertionError: assert ('LOCKED', 3) == ('FAILED', 1) |  | At index 0 diff: 'LOCKED' != 'FAILED'",
+        "status": "Fail",
+        "test": "tests/unit/test_auth.py::test_wrong_password_after_lock_expires_starts_from_zero"
+      },
+      {
+        "detail": "expected response to have status code 200 but got 423",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-10 correct password after lock time :: TC-AUTH-10: status 200"
+      }
+    ]
+  },
+  "TC-AUTH-11": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_auth.py::test_success_after_two_failures_resets_counter"
+      },
+      {
+        "detail": "expected response to have status code 401 but got 423",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-11 wrong password 1 :: TC-AUTH-11: status 401"
+      },
+      {
+        "detail": "expected response to have status code 401 but got 423",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-11 wrong password 2 :: TC-AUTH-11: status 401"
+      },
+      {
+        "detail": "expected response to have status code 200 but got 423",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-11 correct password resets counter :: TC-AUTH-11: status 200"
+      },
+      {
+        "detail": "expected response to have status code 401 but got 423",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-11 wrong password after reset :: TC-AUTH-11: status 401"
+      },
+      {
+        "detail": "expected response to have status code 401 but got 423",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-11 second wrong password does not lock :: TC-AUTH-11: status 401"
+      },
+      {
+        "detail": "expected 'Account locked. Try again in 1 seconds' to include '1 attempt(s) left'",
+        "status": "Fail",
+        "test": "Postman: TC-AUTH-11 second wrong password does not lock :: TC-AUTH-11: message"
+      }
+    ]
+  },
+  "TC-AUTH-12": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-12 SQL injection in ID :: TC-AUTH-12: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-12 SQL injection in ID :: TC-AUTH-12: no stack trace"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-AUTH-12 SQL injection in password :: TC-AUTH-12: status 401"
+      }
+    ]
+  },
+  "TC-FEE-01": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_tuition_plus_fixed_charge[12-77000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_tuition_plus_fixed_charge[18-113000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_tuition_plus_fixed_charge[21-131000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R8-3.0-False-False-113000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-01 fee with no discount :: TC-FEE-01: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-01 fee with no discount :: TC-FEE-01: tuition = 108000"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-01 fee with no discount :: TC-FEE-01: total = 113000"
+      }
+    ]
+  },
+  "TC-FEE-02": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "assert 42800 == 48200 | +  where 42800 = calculate_fee(18, 3.6, True, True, 0)",
+        "status": "Fail",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R1-3.6-True-True-48200]"
+      },
+      {
+        "detail": "assert 42800 == 48200",
+        "status": "Fail",
+        "test": "tests/unit/test_fee.py::test_breakdown_shows_capped_discount"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-02 merit + need + sibling capped at 60% :: TC-FEE-02: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-02 merit + need + sibling capped at 60% :: TC-FEE-02: discount_percent = 60"
+      },
+      {
+        "detail": "expected 42800 to deeply equal 48200",
+        "status": "Fail",
+        "test": "Postman: TC-FEE-02 merit + need + sibling capped at 60% :: TC-FEE-02: total = 48200"
+      }
+    ]
+  },
+  "TC-FEE-03": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R2-3.6-True-False-59000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_merit_cgpa_boundary[3.49-113000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_merit_cgpa_boundary[3.5-59000]"
+      }
+    ]
+  },
+  "TC-FEE-04": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "assert 42800 == 48200 | +  where 42800 = calculate_fee(18, 3.6, False, True, 0)",
+        "status": "Fail",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R3-3.6-False-True-48200]"
+      }
+    ]
+  },
+  "TC-FEE-05": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R4-3.6-False-False-59000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_merit_cgpa_boundary[3.49-113000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_merit_cgpa_boundary[3.5-59000]"
+      }
+    ]
+  },
+  "TC-FEE-06": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R5-3.0-True-True-69800]"
+      }
+    ]
+  },
+  "TC-FEE-07": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R6-3.0-True-False-86000]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-07 need-based only 25% :: TC-FEE-07: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-07 need-based only 25% :: TC-FEE-07: discount_percent = 25"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-07 need-based only 25% :: TC-FEE-07: total = 72500"
+      }
+    ]
+  },
+  "TC-FEE-08": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_fee_decision_table[R7-3.0-False-True-96800]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-08 sibling only 15% :: TC-FEE-08: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-08 sibling only 15% :: TC-FEE-08: discount_percent = 15"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-08 sibling only 15% :: TC-FEE-08: total = 96800"
+      }
+    ]
+  },
+  "TC-FEE-09": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_late_fine_day_1"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_day_1_after_end_is_late"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-09 register on late day 1 :: TC-FEE-09: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-09 register on late day 1 :: TC-FEE-09: late fine message"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-09 challan with late fine :: TC-FEE-09: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-09 challan with late fine :: TC-FEE-09: late_fine = 2000"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-09 challan with late fine :: TC-FEE-09: total = 115000"
+      }
+    ]
+  },
+  "TC-FEE-10": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_late_fine_day_7"
+      },
+      {
+        "detail": "AssertionError: assert ('CLOSED', 7) == ('LATE', 7) |  | At index 0 diff: 'CLOSED' != 'LATE'",
+        "status": "Fail",
+        "test": "tests/unit/test_registration.py::test_day_7_after_end_is_late"
+      },
+      {
+        "detail": "expected response to have status code 200 but got 400",
+        "status": "Fail",
+        "test": "Postman: TC-FEE-10 register on late day 7 :: TC-FEE-10: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-10 challan with late fine :: TC-FEE-10: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-10 challan with late fine :: TC-FEE-10: total = 115000"
+      }
+    ]
+  },
+  "TC-FEE-11": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_closed_after_day_7"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_day_8_after_end_is_closed"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-11 register on late day 8 :: TC-FEE-11: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-11 register on late day 8 :: TC-FEE-11: message"
+      }
+    ]
+  },
+  "TC-FEE-12": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_no_fine_on_time"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_inside_window_open[today0]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_inside_window_open[today1]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-01 fee with no discount :: TC-FEE-12: late_fine = 0"
+      }
+    ]
+  },
+  "TC-GPA-01": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-01-49-F]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-01 marks 49 :: TC-GPA-01: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-01 marks 49 :: TC-GPA-01: grade = F"
+      }
+    ]
+  },
+  "TC-GPA-02": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-02-50-D]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-02 marks 50 :: TC-GPA-02: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-02 marks 50 :: TC-GPA-02: grade = D"
+      }
+    ]
+  },
+  "TC-GPA-03": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-03-64-D]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-03 marks 64 :: TC-GPA-03: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-03 marks 64 :: TC-GPA-03: grade = D"
+      }
+    ]
+  },
+  "TC-GPA-04": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-04-65-C]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-04 marks 65 :: TC-GPA-04: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-04 marks 65 :: TC-GPA-04: grade = C"
+      }
+    ]
+  },
+  "TC-GPA-05": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-05-84-B+]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-05 marks 84 :: TC-GPA-05: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-05 marks 84 :: TC-GPA-05: grade = B+"
+      }
+    ]
+  },
+  "TC-GPA-06": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "AssertionError: assert 'B+' == 'A' |  | - A",
+        "status": "Fail",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-06-85-A]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-06 marks 85 :: TC-GPA-06: status 200"
+      },
+      {
+        "detail": "expected 'B+' to deeply equal 'A'",
+        "status": "Fail",
+        "test": "Postman: TC-GPA-06 marks 85 :: TC-GPA-06: grade = A"
+      }
+    ]
+  },
+  "TC-GPA-07": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-07-100-A]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-07 marks 100 :: TC-GPA-07: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-07 marks 100 :: TC-GPA-07: grade = A"
+      }
+    ]
+  },
+  "TC-GPA-08": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_marks_boundaries[TC-GPA-08-0-F]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-08 marks 0 :: TC-GPA-08: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-08 marks 0 :: TC-GPA-08: grade = F"
+      }
+    ]
+  },
+  "TC-GPA-09": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_invalid_marks_rejected[-1]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_invalid_marks_rejected[101]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_invalid_marks_rejected[-0.5]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_invalid_marks_rejected[100.5]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_invalid_marks_rejected[abc]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_invalid_marks_rejected[None]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_invalid_marks_rejected[True]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-03 admin enters invalid marks 101 :: TC-ADM-03 TC-GPA-09: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-ADM-03 admin enters invalid marks 101 :: TC-ADM-03 TC-GPA-09: page says Marks must be between 0 and 100"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-09 invalid marks -1 :: TC-GPA-09: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-09 invalid marks 101 :: TC-GPA-09: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-09 invalid marks abc :: TC-GPA-09: status 400"
+      }
+    ]
+  },
+  "TC-GPA-10": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_gpa_is_weighted_by_credit_hours"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-10 results and GPA :: TC-GPA-10: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-10 results and GPA :: TC-GPA-10: gpa = 2.75"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-GPA-10 results and GPA :: TC-GPA-10: cgpa = 3.2"
+      }
+    ]
+  },
+  "TC-GPA-11": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_gpa_rounded_to_two_decimals"
+      }
+    ]
+  },
+  "TC-GPA-12": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_other_grade_boundaries[69-C-2.0]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_other_grade_boundaries[70-C+-2.5]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_other_grade_boundaries[74-C+-2.5]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_other_grade_boundaries[75-B-3.0]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_other_grade_boundaries[79-B-3.0]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_other_grade_boundaries[80-B+-3.5]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_other_grade_boundaries[84.5-B+-3.5]"
+      }
+    ]
+  },
+  "TC-NFR-03": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "AssertionError: assert (not False and 'Error' == 'Time clash between X and Y' |  | - Time clash between X and Y",
+        "status": "Fail",
+        "test": "tests/unit/test_registration.py::test_time_clash_rejected_with_clear_message"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-10 time clash :: TC-REG-10 TC-NFR-03: status 400"
+      },
+      {
+        "detail": "expected 'Error' to deeply equal 'Time clash between SE-201 and SE-220'",
+        "status": "Fail",
+        "test": "Postman: TC-REG-10 time clash :: TC-REG-10 TC-NFR-03: message"
+      }
+    ]
+  },
+  "TC-REG-01": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_credit_hour_boundaries[11-3.0-False-Minimum 12 credit hours]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-01 11 credit hours :: TC-REG-01: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-01 11 credit hours :: TC-REG-01: message"
+      }
+    ]
+  },
+  "TC-REG-02": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_credit_hour_boundaries[12-3.0-True-OK]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_new_student_without_cgpa_uses_normal_limits"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-02 12 credit hours :: TC-REG-02: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-02 12 credit hours :: TC-REG-02: total_ch = 12"
+      }
+    ]
+  },
+  "TC-REG-03": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "AssertionError: assert (False, 'Maxi...credit hours') == (True, 'OK') |  | At index 0 diff: False != True",
+        "status": "Fail",
+        "test": "tests/unit/test_registration.py::test_credit_hour_boundaries[21-3.0-True-OK]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_new_student_without_cgpa_uses_normal_limits"
+      },
+      {
+        "detail": "expected response to have status code 200 but got 400",
+        "status": "Fail",
+        "test": "Postman: TC-REG-03 21 credit hours :: TC-REG-03: status 200"
+      },
+      {
+        "detail": "expected undefined to deeply equal 21",
+        "status": "Fail",
+        "test": "Postman: TC-REG-03 21 credit hours :: TC-REG-03: total_ch = 21"
+      }
+    ]
+  },
+  "TC-REG-04": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_credit_hour_boundaries[22-3.0-False-Maximum 21 credit hours]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-04 22 credit hours :: TC-REG-04: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-04 22 credit hours :: TC-REG-04: message"
+      }
+    ]
+  },
+  "TC-REG-05": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_probation_boundary[1.99-True]"
+      },
+      {
+        "detail": "assert True is False | +  where True = is_on_probation(2.0)",
+        "status": "Fail",
+        "test": "tests/unit/test_grading.py::test_probation_boundary[2.0-False]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_probation_boundary[None-False]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_credit_hour_boundaries[15-1.8-True-OK]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-05 probation 15 credit hours :: TC-REG-05: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-05 probation 15 credit hours :: TC-REG-05: total_ch = 15"
+      }
+    ]
+  },
+  "TC-REG-06": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_probation_boundary[1.99-True]"
+      },
+      {
+        "detail": "assert True is False | +  where True = is_on_probation(2.0)",
+        "status": "Fail",
+        "test": "tests/unit/test_grading.py::test_probation_boundary[2.0-False]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_probation_boundary[None-False]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_credit_hour_boundaries[16-1.8-False-Probation limit is 15]"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-06 probation 16 credit hours :: TC-REG-06: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-06 probation 16 credit hours :: TC-REG-06: message"
+      }
+    ]
+  },
+  "TC-REG-07": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_failed_prerequisite_blocks_course"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_grade_d_counts_as_passed"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-07 failed prerequisite :: TC-REG-07: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-07 failed prerequisite :: TC-REG-07: message"
+      }
+    ]
+  },
+  "TC-REG-08": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_missing_prerequisite_blocks_course"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-08 missing prerequisite :: TC-REG-08: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-08 missing prerequisite :: TC-REG-08: message"
+      }
+    ]
+  },
+  "TC-REG-09": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_same_course_twice_rejected"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-09 same course twice :: TC-REG-09: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-09 same course twice :: TC-REG-09: message"
+      }
+    ]
+  },
+  "TC-REG-10": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "AssertionError: assert (not False and 'Error' == 'Time clash between X and Y' |  | - Time clash between X and Y",
+        "status": "Fail",
+        "test": "tests/unit/test_registration.py::test_time_clash_rejected_with_clear_message"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-10 time clash :: TC-REG-10 TC-NFR-03: status 400"
+      },
+      {
+        "detail": "expected 'Error' to deeply equal 'Time clash between SE-201 and SE-220'",
+        "status": "Fail",
+        "test": "Postman: TC-REG-10 time clash :: TC-REG-10 TC-NFR-03: message"
+      }
+    ]
+  },
+  "TC-REG-11": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_full_course_rejected"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-11 full course :: TC-REG-11: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-11 full course :: TC-REG-11: message"
+      }
+    ]
+  },
+  "TC-REG-12": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_last_seat_49_of_50_accepted"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-12 last seat of HCI-201 (50/50) :: TC-REG-12: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-12 HCI-201 now full :: TC-REG-12: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-12 HCI-201 now full :: TC-REG-12: message"
+      }
+    ]
+  },
+  "TC-REG-13": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_before_start_not_open"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-13 register before window opens :: TC-REG-13: status 400"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-13 register before window opens :: TC-REG-13: message"
+      }
+    ]
+  },
+  "TC-REG-14": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-14 resubmit 18 credit hours :: TC-REG-14: status 200"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-REG-14 resubmit 18 credit hours :: TC-REG-14: total_ch = 18"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-FEE-01 fee with no discount :: TC-REG-14: credit_hours = 18"
+      }
+    ]
+  },
+  "TC-SEC-01": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-SEC-01 register without login :: TC-SEC-01: status 401"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-SEC-01 fee without login :: TC-SEC-01: status 401"
+      }
+    ]
+  },
+  "TC-SEC-02": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "expected response to have status code 302 but got 500",
+        "status": "Fail",
+        "test": "Postman: TC-SEC-02 open /register without login :: TC-SEC-02: status 302"
+      },
+      {
+        "detail": "the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string",
+        "status": "Fail",
+        "test": "Postman: TC-SEC-02 open /register without login :: TC-SEC-02: redirects to /login"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-SEC-02 open /results without login :: TC-SEC-02: status 302"
+      },
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "Postman: TC-SEC-02 open /results without login :: TC-SEC-02: redirects to /login"
+      }
+    ]
+  },
+  "TC-WB-01": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_basis_path_d1_true_raises"
+      }
+    ]
+  },
+  "TC-WB-02": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_basis_paths[TC-WB-02-args0-113000]"
+      }
+    ]
+  },
+  "TC-WB-03": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_basis_paths[TC-WB-03-args1-59000]"
+      }
+    ]
+  },
+  "TC-WB-04": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_basis_paths[TC-WB-04-args2-86000]"
+      }
+    ]
+  },
+  "TC-WB-05": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_basis_paths[TC-WB-05-args3-96800]"
+      }
+    ]
+  },
+  "TC-WB-06": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "assert 42800 == 48200 | +  where 42800 = calculate_fee(*(18, 3.6, False, True, 0))",
+        "status": "Fail",
+        "test": "tests/unit/test_fee.py::test_basis_paths[TC-WB-06-args4-48200]"
+      }
+    ]
+  },
+  "TC-WB-07": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_fee.py::test_basis_paths[TC-WB-07-args5-115000]"
+      }
+    ]
+  },
+  "TC-WB-08": {
+    "status": "Fail",
+    "tests": [
+      {
+        "detail": "ZeroDivisionError: division by zero",
+        "status": "Fail",
+        "test": "tests/unit/test_grading.py::test_gpa_empty_list_returns_zero_not_crash"
+      },
+      {
+        "detail": "expected response to have status code 200 but got 500",
+        "status": "Fail",
+        "test": "Postman: TC-WB-08 new student results (no crash) :: TC-WB-08: status 200"
+      },
+      {
+        "detail": "Unexpected token '<' at 1:1\n<!doctype html>\n^",
+        "status": "Fail",
+        "test": "Postman: TC-WB-08 new student results (no crash) :: TC-WB-08: empty results list"
+      },
+      {
+        "detail": "Unexpected token '<' at 1:1\n<!doctype html>\n^",
+        "status": "Fail",
+        "test": "Postman: TC-WB-08 new student results (no crash) :: TC-WB-08: gpa = 0.0"
+      }
+    ]
+  },
+  "TC-WB-09": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_gpa_single_course"
+      }
+    ]
+  },
+  "TC-WB-10": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_grading.py::test_gpa_many_courses_all_grades"
+      }
+    ]
+  },
+  "TC-WB-11": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_path_window_closed"
+      }
+    ]
+  },
+  "TC-WB-12": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_path_window_not_open"
+      }
+    ]
+  },
+  "TC-WB-13": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_path_empty_selection"
+      }
+    ]
+  },
+  "TC-WB-14": {
+    "status": "Pass",
+    "tests": [
+      {
+        "detail": "",
+        "status": "Pass",
+        "test": "tests/unit/test_registration.py::test_path_all_checks_pass_in_late_window"
+      }
+    ]
+  }
+}

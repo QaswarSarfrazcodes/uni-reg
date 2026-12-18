@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>Results</h1>
+{% if items %}
+<table id="results-table">
+  <tr><th>Semester</th><th>Code</th><th>Title</th><th>CH</th><th>Marks</th><th>Grade</th><th>Points</th></tr>
+  {% for i in items %}
+  <tr><td>{{ i.semester }}</td><td>{{ i.code }}</td><td>{{ i.title }}</td><td>{{ i.credit_hours }}</td><td>{{ '%g'|format(i.marks) }}</td><td class="grade">{{ i.grade }}</td><td>{{ i.points }}</td></tr>
+  {% endfor %}
+</table>
+<p>GPA of listed courses: <b id="gpa">{{ '%.2f'|format(gpa) }}</b></p>
+{% else %}
+<p id="no-results">No results yet.</p>
+{% endif %}
+<p>CGPA on record: <b id="cgpa">{{ '%.2f'|format(student['cgpa']) if student['cgpa'] is not none else 'N/A' }}</b></p>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<div class="grid">
+  <form method="post" class="card" id="add-course-form">
+    <h2>Add course</h2>
+    <input type="hidden" name="action" value="add_course">
+    <label for="code">Code</label><input id="code" name="code">
+    <label for="title">Title</label><input id="title" name="title">
+    <label for="credit_hours">Credit hours</label><input id="credit_hours" name="credit_hours" type="number" min="1" max="4">
+    <label for="prerequisite">Prerequisite (optional)</label><input id="prerequisite" name="prerequisite">
+    <label for="slot">Slot (e.g. Fri-12)</label><input id="slot" name="slot">
+    <button id="add-course-btn" type="submit">Add course</button>
+  </form>
+  <form method="post" class="card" id="window-form">
+    <h2>Registration window</h2>
+    <input type="hidden" name="action" value="set_window">
+    <label for="reg_start">Start date</label><input id="reg_start" name="reg_start" type="date" value="{{ start }}">
+    <label for="reg_end">End date</label><input id="reg_end" name="reg_end" type="date" value="{{ end }}">
+    <button id="set-window-btn" type="submit">Save window</button>
+  </form>
+  <form method="post" class="card" id="marks-form">
+    <h2>Enter marks</h2>
+    <input type="hidden" name="action" value="enter_marks">
+    <label for="m_student">Student ID</label><input id="m_student" name="student_id">
+    <label for="m_course">Course code</label><input id="m_course" name="course_code">
+    <label for="m_marks">Marks (0–100)</label><input id="m_marks" name="marks">
+    <label for="m_semester">Semester</label><input id="m_semester" name="semester" value="Fall 2026">
+    <button id="save-marks-btn" type="submit">Save marks</button>
+  </form>
+</div>
+<div class="card">
+  <h2>Courses</h2>
+  <table id="admin-courses">
+    <tr><th>Code</th><th>Title</th><th>CH</th><th>Prerequisite</th><th>Slot</th><th>Seats</th></tr>
+    {% for c in courses %}<tr><td>{{ c['code'] }}</td><td>{{ c['title'] }}</td><td>{{ c['credit_hours'] }}</td><td>{{ c['prerequisite'] or '—' }}</td><td>{{ c['slot'] }}</td><td>{{ c['seats_taken'] }}/{{ c['capacity'] }}</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 id="welcome">Welcome, {{ student['name'] }}</h1>
+<div class="grid">
+  <div class="card"><div class="label">Student ID</div><div class="value" id="dash-id">{{ student['id'] }}</div></div>
+  <div class="card"><div class="label">CGPA</div><div class="value" id="dash-cgpa">{{ '%.2f'|format(student['cgpa']) if student['cgpa'] is not none else 'N/A' }}</div>
+    {% if on_probation %}<div class="badge danger" id="probation">On probation · max 15 CH</div>{% endif %}</div>
+  <div class="card"><div class="label">Registered credit hours</div><div class="value" id="dash-ch">{{ total_ch }}</div></div>
+  <div class="card"><div class="label">Registration</div><div class="value" id="dash-window">{{ window_state }}</div>
+    {% if window_state == 'LATE' %}<div class="hint">Late by {{ days_late }} day(s), Rs 2,000 fine</div>{% endif %}</div>
+</div>
+<div class="card">
+  <h2>Registered courses</h2>
+  {% if courses %}
+  <table id="registered-table">
+    <tr><th>Code</th><th>Title</th><th>CH</th><th>Slot</th></tr>
+    {% for c in courses %}<tr><td>{{ c['code'] }}</td><td>{{ c['title'] }}</td><td>{{ c['credit_hours'] }}</td><td>{{ c['slot'] }}</td></tr>{% endfor %}
+  </table>
+  {% else %}
+  <p id="no-registration">No courses registered yet. <a href="{{ url_for('register') }}">Register now</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Fee challan{% endblock %}
+{% block content %}
+<h1>Fee challan</h1>
+{% if challan %}
+<div class="card narrow" id="challan">
+  <table>
+    <tr><td>Student</td><td>{{ student['id'] }} · {{ student['name'] }}</td></tr>
+    <tr><td>Credit hours</td><td id="fee-ch">{{ challan.credit_hours }}</td></tr>
+    <tr><td>Tuition (Rs 6,000 × CH)</td><td id="fee-tuition">Rs {{ '{:,}'.format(challan.tuition) }}</td></tr>
+    <tr><td>Discount ({{ challan.discount_percent }}%)</td><td id="fee-discount">− Rs {{ '{:,}'.format(challan.discount_amount) }}</td></tr>
+    <tr><td>Fixed semester charge</td><td>Rs {{ '{:,}'.format(challan.fixed_charge) }}</td></tr>
+    <tr><td>Late fine</td><td id="fee-late">Rs {{ '{:,}'.format(challan.late_fine) }}</td></tr>
+    <tr class="total"><td>Total payable</td><td id="fee-total">Rs {{ '{:,}'.format(challan.total) }}</td></tr>
+  </table>
+</div>
+{% else %}
+<p id="no-fee">Register courses first to generate your challan.</p>
+{% endif %}
+{% endblock %}

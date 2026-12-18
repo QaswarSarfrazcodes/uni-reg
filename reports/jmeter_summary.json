@@ -1,0 +1,9 @@
+{
+  "source": "JMeter 5.6.3 GUI, Summary Report and Aggregate Report of tests/jmeter/unireg_load.jmx",
+  "threads": 50, "ramp_up_s": 10, "loops": 2,
+  "POST /api/login": {"samples": 100, "avg_ms": 63, "p90_ms": 69, "max_ms": 135, "error_pct": 0.0},
+  "POST /api/register (12 CH)": {"samples": 100, "avg_ms": 3, "p90_ms": 5, "max_ms": 10, "error_pct": 0.0},
+  "GET /api/fee": {"samples": 100, "avg_ms": 1, "p90_ms": 2, "max_ms": 6, "error_pct": 0.0},
+  "Total": {"samples": 300, "avg_ms": 23, "median_ms": 4, "p90_ms": 64, "p95_ms": 67, "p99_ms": 74, "max_ms": 135,
+            "error_pct": 0.0, "throughput_per_s": 30.5}
+}

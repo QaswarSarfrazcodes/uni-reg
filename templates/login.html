@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Student login</h1>
+  <form method="post" id="login-form" autocomplete="off">
+    <label for="student_id">Student ID</label>
+    <input id="student_id" name="student_id" placeholder="FA23-BSE-001">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password">
+    <button id="login-btn" type="submit">Login</button>
+  </form>
+  <p class="hint">Format: 2 letters, 2 digits, dash, 3 letters, dash, 3 digits.</p>
+</div>
+{% endblock %}

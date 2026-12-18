@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin login{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>Admin login</h1>
+  <form method="post" autocomplete="off">
+    <label for="admin_id">Admin ID</label>
+    <input id="admin_id" name="admin_id">
+    <label for="admin_password">Password</label>
+    <input id="admin_password" name="password" type="password">
+    <button id="admin-login-btn" type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}
